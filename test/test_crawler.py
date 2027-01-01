@@ -1,8 +1,12 @@
-import pytest
-import pandas as pd
-import encar_crawler
-import constants
 import time
+
+import pandas as pd
+import pytest
+
+import constants
+import encar_crawler
+
+pytestmark = pytest.mark.live
 
 # 10만 키로 ~ 15만 키로 선루프, 통풍시트 1인 신조 차량 조회
 def test_very_long_distaince_crawler():

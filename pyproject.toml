@@ -15,16 +15,21 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+mcp = [
+    "mcp>=1.8.0",
+]
 dev = [
+    "mcp>=1.8.0",
     "pytest>=8.3.0",
     "ruff>=0.8.0",
 ]
 
 [project.scripts]
 encar-collector = "cli:main"
+encar-collector-mcp = "mcp_server:main"
 
 [tool.setuptools]
-py-modules = ["constants", "carhistory", "encar_crawler", "market_price", "cli", "main"]
+py-modules = ["constants", "carhistory", "encar_crawler", "market_price", "cli", "main", "mcp_server"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "test"]

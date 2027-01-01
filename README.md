@@ -134,6 +134,19 @@ pytest -m live test/test_count.py
 ruff check .
 ```
 
+## MCP (Model Context Protocol) 연동
+
+`encar-collector`는 Antigravity, Claude Desktop, Claude Code, Cursor 등과 바로 연동할 수 있는 MCP 서버(`encar-collector-mcp`)를 제공합니다.
+
+```shell
+uv pip install -e ".[mcp]"
+encar-collector-mcp --help
+```
+
+- 제공 도구: `count_encar_cars`, `search_encar_cars`, `get_car_insurance_record`, `analyze_used_car_market`
+- 리소스/프롬프트: `encar://aliases`, `encar://presets`, `market_price_brief`
+- 상세 설정(`mcp_config.json`, Streamable HTTP, 연동 테스트 방법)은 [docs/MCP_GUIDE.md](./docs/MCP_GUIDE.md)를 참고하세요.
+
 ## 프로젝트 구조
 
 - `constants.py`: API 엔드포인트, HTTP 헤더, 제조사/연료 별칭, 차종별 기본 필터
@@ -141,7 +154,9 @@ ruff check .
 - `encar_crawler.py`: `EncarClient`, 검색 필터 빌더(`build_search_filter`), 원본 차량 ID 추출 및 병렬 조회
 - `market_price.py`: `PriceSummary`, 구간별·트림별·연식별 시세 통계 및 주행거리 선형회귀 추정
 - `cli.py` / `main.py`: CLI 진입점 및 JSON/Excel 내보내기
-- `tests/`: 오프라인 단위 테스트 (mock 기반, 기본 `pytest` 실행 대상)
+- `mcp_server.py`: MCP 서버 (`encar-collector-mcp`, Stdio / Streamable HTTP 지원)
+- `docs/MCP_GUIDE.md`: Antigravity · Claude · Cursor MCP 연동 및 테스트 가이드
+- `tests/`: 오프라인 단위 테스트 (mock 기반 + MCP Stdio 핸드셰이크 테스트)
 - `test/`: `live` 마커가 부여된 차종별 실서버 수집 스크립트
 
 > **참고 (Rate Limit)**: 엔카 API는 CloudFront WAF를 통해 단시간 과도한 요청 시 HTTP 407/429를 반환할 수 있습니다. 대량 조회 시 `--workers 2 --delay 0.15` 이상의 완만한 호출 간격을 유지하세요.

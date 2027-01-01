@@ -1,8 +1,12 @@
-import pytest
-import pandas as pd
-import encar_crawler
-import constants
 import time
+
+import pandas as pd
+import pytest
+
+import constants
+import encar_crawler
+
+pytestmark = pytest.mark.live
 
 def test_korando_crawler():
     car_count = encar_crawler.get_car_count(constants.API_ENCAR_URL + constants.SEARCH_CAR_LIST_URL_PREMIUM,

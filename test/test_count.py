@@ -1,6 +1,9 @@
 import pytest
-import encar_crawler
+
 import constants
+import encar_crawler
+
+pytestmark = pytest.mark.live
 
 def test_grandeur_filter():
     grandeur_count = encar_crawler.get_car_count(constants.API_ENCAR_URL + constants.SEARCH_CAR_LIST_URL_PREMIUM,
